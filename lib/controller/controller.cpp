@@ -1,11 +1,5 @@
 
 
-/*
-	NOTE: these SDKs deliberately ignore error handling.  someone else's code is hard enough to read, let alone recognizing key logic
-	from boilerplate error handling.  Error handling is an important part of firmware, but I left it out here so you can focus on getting 
-	your arms around the system logic.  Once you are comfortable, wrap your code in all of the error handling that you feel is appropriate.
-*/
-
 #include "Arduino.h"
 
 #include "controller.h"
@@ -17,29 +11,20 @@
 
 
 
-/* 
-To override the CA_CERT to point your device to a different MQTT broker, create your own CA cert variable and define CA_CERT to point to that variable name: 
-	const char YOUR_CERT[] = "-----BEGIN CERTIFICATE-----\n"
-		"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
-		"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
-		"-----END CERTIFICATE-----\n";
-
-	#define CA_CERT YOUR_CERT
-*/
 #ifndef CA_CERT
     #define CA_CERT OHIOIOT_CA_CERT
 #endif
 
 
-// Override the following with build flags in platformio if you want something different
-
 #ifndef MQTT_HOST
     #define MQTT_HOST "mqtt.ohioiot.com"
 #endif
 
+
 #ifndef MQTT_PORT
     #define MQTT_PORT 8883
 #endif
+
 
 char wifi_ssid[WIFI_SSID_LEN];	// defined in wifi_tools.h
 char wifi_pass[WIFI_PASS_LEN];
