@@ -117,6 +117,11 @@ The project is laid out like this.
 src/
     main.cpp
     credentials.template
+examples/
+    Publish/
+        main.cpp
+    Subscribe/
+        main.cpp
 lib/
     controller/
 modules/
