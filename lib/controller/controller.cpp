@@ -26,7 +26,7 @@
 #endif
 
 
-char wifi_ssid[WIFI_SSID_LEN];	// defined in wifi_tools.h
+char wifi_ssid[WIFI_SSID_LEN];
 char wifi_pass[WIFI_PASS_LEN];
 
 
