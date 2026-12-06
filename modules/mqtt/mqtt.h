@@ -41,8 +41,11 @@ class Mqtt {
 		bool matches(const char * topic, const char * pattern);
 
         void publish(const char *, const char *);
-        void publish(const char *, float);
+        void publish(const char *, double);
         void publish(const char *, int);
+        void publish(const char *, long);
+        void publish(const char *, unsigned int);
+        void publish(const char *, unsigned long);
 		void publish(const char *, bool);
         void publish(const char *);
 

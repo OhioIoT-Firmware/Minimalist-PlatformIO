@@ -1,6 +1,5 @@
 
 
-
 #include "mqtt.h"
 #include "Arduino.h"
 
@@ -36,15 +35,34 @@ void Mqtt::publish(const char * topic, const char * payload) {
     _publish(topic, payload);
 }
 
-void Mqtt::publish(const char * topic, float number) {
-    char payload[32];
-    dtostrf(number, 0, 2, payload);
+// sent as float so the text always fits: dtostrf writes every whole-number digit, and a float has at most 39
+void Mqtt::publish(const char * topic, double number) {
+    char payload[48];
+    dtostrf((float) number, 0, 2, payload);
     _publish(topic, payload);
 }
 
 void Mqtt::publish(const char * topic, int number) {
     char payload[32];
     itoa(number, payload, 10);
+    _publish(topic, payload);
+}
+
+void Mqtt::publish(const char * topic, long number) {
+    char payload[32];
+    ltoa(number, payload, 10);
+    _publish(topic, payload);
+}
+
+void Mqtt::publish(const char * topic, unsigned int number) {
+    char payload[32];
+    utoa(number, payload, 10);
+    _publish(topic, payload);
+}
+
+void Mqtt::publish(const char * topic, unsigned long number) {
+    char payload[32];
+    ultoa(number, payload, 10);
     _publish(topic, payload);
 }
 
